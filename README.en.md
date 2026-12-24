@@ -6,7 +6,7 @@
 
 Hold a shortcut and speak. Claude answers or operates the apps on your Mac for you. Your voice is processed on your Mac, and your conversation history is stored only there. AWSDive is a macOS app that lives in the menu bar.
 
-<img src="images/en/answer.png" width="592" alt="The answer panel with a summary of a mail and what to mention in the reply">
+<img src="images/en/highlight.gif" width="830" alt="Holding the shortcut and speaking; AWSDive works step by step, asks for confirmation and sends a Slack message">
 
 This is a personal project. It is not an official AWS product and has nothing to do with OpenAI.
 
@@ -18,6 +18,8 @@ This is a personal project. It is not an official AWS product and has nothing to
 - **Hands over bigger jobs**: reading material and writing documents goes to Claude Code on your Mac, and you are told when it is done. Everything else works without Claude Code.
 
 You can mix Korean and English. Words that were misheard are corrected from the screen and the context.
+
+<img src="images/en/answer.png" width="592" alt="The answer panel with a summary of a mail and what to mention in the reply">
 
 ## Requirements
 - A Mac with Apple silicon and macOS 26 or later
