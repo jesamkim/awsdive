@@ -13,7 +13,7 @@ For Macs with Apple silicon and macOS 26 or later. Then follow [how to install i
 
 **Watch the video (48 seconds, with sound)**: click the picture to download it (mp4, 9 MB).
 
-<a href="../../raw/main/videos/awsdive-en.mp4"><img src="images/en/video.jpg" width="640" alt="Download the AWSDive video"></a>
+<a href="https://github.com/jesamkim/awsdive/raw/main/videos/awsdive-en.mp4"><img src="images/en/video.jpg" width="640" alt="Download the AWSDive video"></a>
 
 This is a personal project. It is not an official AWS product and has nothing to do with OpenAI.
 
@@ -40,7 +40,7 @@ You can mix Korean and English. Words that were misheard are corrected from the 
 </details>
 
 ## Install
-1. Download [AWSDive-0.6.0.zip](https://github.com/jesamkim/awsdive/releases/download/v0.6.0/AWSDive-0.6.0.zip) and unzip it. Other versions are under [Releases](../../releases).
+1. Download [AWSDive-0.6.0.zip](https://github.com/jesamkim/awsdive/releases/download/v0.6.0/AWSDive-0.6.0.zip) and unzip it. Other versions are under [Releases](https://github.com/jesamkim/awsdive/releases).
 2. Move `AWSDive.app` to your **Applications** folder, then open it. Opened from the Downloads folder, it cannot register its macOS permissions properly.
 3. If macOS says that Apple could not verify the app, click **Done**. AWSDive is not notarized by Apple, so you have to allow it once.
 4. In **System Settings > Privacy & Security**, scroll down, click **Open Anyway** next to AWSDive, and open the app again.
