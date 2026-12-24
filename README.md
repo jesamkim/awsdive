@@ -117,7 +117,9 @@ Amazon Bedrock 콘솔의 "API keys"에서 키를 만들어 설정의 모델에 �
 | 권한을 켰는데도 꺼져 있다고 나옵니다 | 시스템 설정의 해당 목록에서 AWSDive를 지우고 다시 추가합니다 |
 | 말소리가 들리지 않는다고 나옵니다 | 설정의 음성에서 마이크를 고르고 "3초 동안 말해 보기"로 시험합니다 |
 
-## 출처
+## 라이선스와 출처
+AWSDive는 [MIT License](LICENSE)로 배포합니다.
+
 화면 조작 도구의 일부는 [Freefall](https://github.com/walidboulanouar/freefall)(MIT License, Copyright (c) 2026 Freefall contributors)을 바탕으로 합니다. 전문은 [NOTICE.md](NOTICE.md)와 앱 안의 `Contents/Resources/NOTICE.md`에 있습니다.
 
 Designed by jesamkim

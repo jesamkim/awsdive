@@ -117,7 +117,9 @@ Decide for yourself whether you may send customer or company data, based on your
 | A permission is on but shown as off | Remove AWSDive from that list in System Settings and add it again |
 | No speech was heard | Choose a microphone in Settings, under Voice, and test it with "Speak for 3 Seconds" |
 
-## Credits
+## License and credits
+AWSDive is released under the [MIT License](LICENSE).
+
 Parts of the tool that operates the screen are based on [Freefall](https://github.com/walidboulanouar/freefall) (MIT License, Copyright (c) 2026 Freefall contributors). The full text is in [NOTICE.md](NOTICE.md) and inside the app, in `Contents/Resources/NOTICE.md`.
 
 Designed by jesamkim
