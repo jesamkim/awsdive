@@ -1,0 +1,123 @@
+# AWSDive
+
+[한국어](README.md)
+
+Hold a shortcut and speak. Claude on Amazon Bedrock, in your own AWS account, answers or operates the apps on your Mac for you. AWSDive is a macOS app that lives in the menu bar.
+
+<img src="images/en/answer.png" width="592" alt="The answer panel with a summary of a mail and what to mention in the reply">
+
+This is a personal project, not an official AWS product.
+
+## What it does
+- **Operates apps**: presses buttons, fills in fields and opens menus. It works in the background, so your pointer and the window in front stay where they are.
+- **Answers questions** about what is on your screen. When you only ask, nothing is clicked.
+- **Remembers the conversation**: "No, not that one, the second one."
+- **Sorts files**: finds, opens and moves files. It never deletes or overwrites them.
+- **Hands over bigger jobs**: reading material and writing documents goes to Claude Code on your Mac, and you are told when it is done. Everything else works without Claude Code.
+
+You can mix Korean and English. Words that were misheard are corrected from the screen and the context.
+
+## Requirements
+- A Mac with Apple silicon and macOS 26 or later
+- An AWS account that may use Claude on Amazon Bedrock. Connect with an AWS profile (`~/.aws/config`) or a Bedrock API key. Usage is billed to that account.
+
+<details><summary>IAM permissions</summary>
+
+- `bedrock:InvokeModelWithResponseStream`: to call the models
+- `bedrock:ListInferenceProfiles`: to list the models. Without it, the list built into the app is used
+- `bedrock:CallWithBearerToken`: only when you connect with an API key
+</details>
+
+## Install
+1. Download `AWSDive-x.y.z.zip` from [Releases](../../releases/latest) and unzip it.
+2. Move `AWSDive.app` to your **Applications** folder, then open it. Opened from the Downloads folder, it cannot register its macOS permissions properly.
+3. If macOS says that Apple could not verify the app, click **Done**. AWSDive is not notarized by Apple, so you have to allow it once.
+4. In **System Settings > Privacy & Security**, scroll down, click **Open Anyway** next to AWSDive, and open the app again.
+
+On a Mac that your company manages, "Open Anyway" may not be available. Follow your company's IT policy in that case.
+
+To check that your download is the original, run `shasum -a 256 AWSDive-x.y.z.zip` in Terminal and compare the result with the value in the release.
+
+## First launch
+An icon appears in the menu bar, and five steps lead you through the setup.
+
+1. **Connect to AWS**: choose an AWS profile or enter a Bedrock API key.
+2. **Privacy**: see what is sent where, and choose a model.
+3. **macOS permissions**: turn on Accessibility, Screen & System Audio Recording, and Microphone. The last two can wait.
+4. **Speech files**: Apple's files that turn Korean and English into text on your Mac.
+5. **Start**: hold the shortcut and say "What is on this screen?"
+
+## How to use it
+| Do this | What happens |
+|---|---|
+| Hold Control+Shift+Space, speak, let go | Sends your request |
+| Press the same shortcut briefly | Opens a text field |
+| Click the menu bar icon | Opens and closes the panel. Right-click for the menu |
+| Press Esc twice | Stops at once |
+
+Some things to say:
+
+- "Sum up this mail in three lines."
+- "Open Outlook and check whether my automatic reply is on."
+- "Move only the PDFs from Downloads to Documents."
+- "Write to the team channel in Slack that I'll be 10 minutes late. Don't send it."
+
+![The panel listens, works step by step, and shows a confirmation card before it sends a message](images/en/steps.png)
+
+Before anything that is hard to undo, such as sending, deleting, paying or submitting, a confirmation card appears. It goes ahead only when you click the button yourself. Saying yes does not approve it.
+
+In **YOLO Mode** the cards approve themselves. "On" opens links, clicks and moves files without asking, but still asks before sending, deleting, paying and submitting. "Also Sending and Deleting" never asks, so use it with care.
+
+## Settings
+<img src="images/en/settings-general.png" width="692" alt="General settings with language, talk shortcut and YOLO Mode">
+
+| Setting | Default | Choices |
+|---|---|---|
+| Language | The language of your Mac | 한국어, English |
+| Talk Shortcut | Control+Shift+Space | Any combination that macOS does not use itself |
+| Sign In With | AWS profile | AWS profile, Bedrock API key |
+| Route | `us.` | `us.`, `global.` and whatever else your account offers |
+| Model | Chosen at the first launch | Fable, Opus, Sonnet, Haiku |
+| Context | 1M | 1M, 200K |
+| Microphone | Automatic | Every connected microphone |
+
+When you change the model or the login, a short request tests it first. It is saved only when it works.
+
+### Connecting with a Bedrock API key
+<img src="images/en/settings-model.png" width="692" alt="Model settings, signed in with a Bedrock API key and connected">
+
+Make a key under "API keys" in the Amazon Bedrock console and paste it in Settings, under Model. It is saved in the keychain of your Mac.
+
+- **Use a short-term key.** It works only in the region where you made it and expires within 12 hours. Then you replace it with a new one.
+- **Avoid long-term keys.** Anyone who gets hold of one can use it until it expires or is deleted.
+- If you can use an AWS profile, it is safer, and there is no key to replace.
+
+## What is sent where
+- **Your voice** is turned into text on your Mac and never leaves it. It is not saved to a file.
+- **Text and screen contents** go only to Amazon Bedrock in the AWS account you chose. Nothing is sent to the maker of the app. AWSDive reads only the window in front or the one you name. In Settings you can turn off window images and exclude apps.
+- **30-day retention**: AWS keeps what is sent to Opus 5.6 and Fable for up to 30 days. This does not apply to Opus 5.5, Sonnet and Haiku.
+- **History** stays on your Mac for 7 days. You can turn it off or delete it in Settings.
+- Password managers, terminals and coding agents are never operated.
+
+Decide for yourself whether you may send customer or company data, based on your company's rules.
+
+## Updating and removing
+**Update**: quit AWSDive and replace `AWSDive.app` with the new one. Your settings and macOS permissions stay.
+
+**Remove**: turn off "Open at Login" in Settings, quit AWSDive, and delete:
+- `AWSDive.app` in the Applications folder
+- the folder `~/Library/Application Support/AWSDive` (settings and history)
+- if you used an API key, the item `AWSDive Bedrock API key` in the Keychain Access app
+
+## Troubleshooting
+| Problem | Solution |
+|---|---|
+| The AWS login has expired | Run the command shown in the message in Terminal, for example `aws sso login --profile NAME` |
+| Opus 5.6 needs a data retention setting | Choose Opus 5.5 or Sonnet in Settings, or talk to the administrator of the account |
+| A permission is on but shown as off | Remove AWSDive from that list in System Settings and add it again |
+| No speech was heard | Choose a microphone in Settings, under Voice, and test it with "Speak for 3 Seconds" |
+
+## Credits
+Parts of the tool that operates the screen are based on [Freefall](https://github.com/walidboulanouar/freefall) (MIT License, Copyright (c) 2026 Freefall contributors). The full text is in [NOTICE.md](NOTICE.md) and inside the app, in `Contents/Resources/NOTICE.md`.
+
+Designed by jesamkim
