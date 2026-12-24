@@ -11,6 +11,10 @@ For Macs with Apple silicon and macOS 26 or later. Then follow [how to install i
 
 <img src="images/en/highlight.gif" width="830" alt="Holding the shortcut and speaking; AWSDive works step by step, asks for confirmation and sends a Slack message">
 
+**Watch the video (48 seconds, with sound)**: click the picture to open the player.
+
+<a href="videos/awsdive-en.mp4"><img src="images/en/video.jpg" width="640" alt="Play the AWSDive video"></a>
+
 This is a personal project. It is not an official AWS product and has nothing to do with OpenAI.
 
 ## What it does
