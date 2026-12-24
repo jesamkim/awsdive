@@ -6,7 +6,7 @@
 
 Hold a shortcut and speak. Claude answers or operates the apps on your Mac for you. Your voice is processed on your Mac, and your conversation history is stored only there. AWSDive is a macOS app that lives in the menu bar.
 
-### [Download AWSDive 0.6.0 (zip, 2.6 MB)](https://github.com/jesamkim/awsdive/releases/download/v0.6.0/AWSDive-0.6.0.zip)
+### [Download AWSDive 0.7.0 (zip, 2.8 MB)](https://github.com/jesamkim/awsdive/releases/download/v0.7.0/AWSDive-0.7.0.zip)
 For Macs with Apple silicon and macOS 26 or later. Then follow [how to install it](#install).
 
 <img src="images/en/highlight.gif" width="830" alt="Holding the shortcut and speaking; AWSDive works step by step, asks for confirmation and sends a Slack message">
@@ -15,6 +15,15 @@ For Macs with Apple silicon and macOS 26 or later. Then follow [how to install i
 
 <a href="https://github.com/jesamkim/awsdive/raw/main/videos/awsdive-en.mp4"><img src="images/en/video.jpg" width="640" alt="Download the AWSDive video"></a>
 
+### New in 0.7.0: PowerPoint slides by voice
+<img src="images/slides.gif" width="720" alt="AWSDive draws a snowy village and a tree in PowerPoint, one after the other, and then shows the finished card">
+
+Say "Make a Christmas card with a snowy night, and start the slide show when it is done." AWSDive plans the slides, draws them in PowerPoint one shape at a time, looks at the result, corrects it and adds the animation. Say something in between, such as "Let it snow harder," and it takes that in and goes on from where it was.
+
+**Watch it make a Christmas card (2 minutes, in Korean, with sound)**: click the picture to download the video (mp4, 21 MB). It shows about 6 minutes of work, sped up.
+
+<a href="https://github.com/jesamkim/awsdive/raw/main/videos/awsdive-christmas-ko.mp4"><img src="images/christmas.jpg" width="640" alt="Download the video of the Christmas card"></a>
+
 This is a personal project. It is not an official AWS product and has nothing to do with OpenAI.
 
 ## What it does
@@ -22,6 +31,7 @@ This is a personal project. It is not an official AWS product and has nothing to
 - **Answers questions** about what is on your screen. When you only ask, nothing is clicked.
 - **Remembers the conversation**: "No, not that one, the second one."
 - **Sorts files**: finds, opens and moves files. It never deletes or overwrites them.
+- **Makes slides**: builds a new deck in PowerPoint and saves it in `~/AWSDive`. Decks you already have are left alone.
 - **Hands over bigger jobs**: reading material and writing documents goes to Claude Code on your Mac, and you are told when it is done. Everything else works without Claude Code.
 
 You can mix Korean and English. Words that were misheard are corrected from the screen and the context.
@@ -31,6 +41,7 @@ You can mix Korean and English. Words that were misheard are corrected from the 
 ## Requirements
 - A Mac with Apple silicon and macOS 26 or later
 - An AWS account that may use Claude on Amazon Bedrock. Connect with an AWS profile (`~/.aws/config`) or a Bedrock API key. Usage is billed to that account.
+- Microsoft PowerPoint, only for making slides
 
 <details><summary>IAM permissions</summary>
 
@@ -40,7 +51,7 @@ You can mix Korean and English. Words that were misheard are corrected from the 
 </details>
 
 ## Install
-1. Download [AWSDive-0.6.0.zip](https://github.com/jesamkim/awsdive/releases/download/v0.6.0/AWSDive-0.6.0.zip) and unzip it. Other versions are under [Releases](https://github.com/jesamkim/awsdive/releases).
+1. Download [AWSDive-0.7.0.zip](https://github.com/jesamkim/awsdive/releases/download/v0.7.0/AWSDive-0.7.0.zip) and unzip it. Other versions are under [Releases](https://github.com/jesamkim/awsdive/releases).
 2. Move `AWSDive.app` to your **Applications** folder, then open it. Opened from the Downloads folder, it cannot register its macOS permissions properly.
 3. If macOS says that Apple could not verify the app, click **Done**. AWSDive is not notarized by Apple, so you have to allow it once.
 4. In **System Settings > Privacy & Security**, scroll down, click **Open Anyway** next to AWSDive, and open the app again.
@@ -54,7 +65,7 @@ An icon appears in the menu bar, and five steps lead you through the setup.
 
 1. **Connect to AWS**: choose an AWS profile or enter a Bedrock API key.
 2. **Privacy**: see what is sent where, and choose a model.
-3. **macOS permissions**: turn on Accessibility, Screen & System Audio Recording, and Microphone. The last two can wait.
+3. **macOS permissions**: turn on Accessibility, Screen & System Audio Recording, and Microphone. The last two can wait. The first time you ask for slides, macOS asks once whether AWSDive may control PowerPoint.
 4. **Speech files**: Apple's files that turn Korean and English into text on your Mac.
 5. **Start**: hold the shortcut and say "What is on this screen?"
 
@@ -71,6 +82,7 @@ Some things to say:
 - "Sum up this mail in three lines."
 - "Open Outlook and check whether my automatic reply is on."
 - "Move only the PDFs from Downloads to Documents."
+- "Make three PowerPoint slides for our year-end party."
 - "Write to the team channel in Slack that I'll be 10 minutes late. Don't send it."
 
 ![The panel listens, works step by step, and shows a confirmation card before it sends a message](images/en/steps.png)
@@ -126,6 +138,7 @@ Decide for yourself whether you may send customer or company data, based on your
 | The AWS login has expired | Run the command shown in the message in Terminal, for example `aws sso login --profile NAME` |
 | Opus 5.6 needs a data retention setting | Choose Opus 5.5 or Sonnet in Settings, or talk to the administrator of the account |
 | A permission is on but shown as off | Remove AWSDive from that list in System Settings and add it again |
+| AWSDive is not allowed to control PowerPoint | In System Settings, under Privacy & Security > Automation, turn on Microsoft PowerPoint below AWSDive |
 | No speech was heard | Choose a microphone in Settings, under Voice, and test it with "Speak for 3 Seconds" |
 
 ## License and credits
