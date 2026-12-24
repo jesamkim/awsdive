@@ -6,6 +6,9 @@
 
 Hold a shortcut and speak. Claude answers or operates the apps on your Mac for you. Your voice is processed on your Mac, and your conversation history is stored only there. AWSDive is a macOS app that lives in the menu bar.
 
+### [Download AWSDive 0.6.0 (zip, 2.6 MB)](https://github.com/jesamkim/awsdive/releases/download/v0.6.0/AWSDive-0.6.0.zip)
+For Macs with Apple silicon and macOS 26 or later. Then follow [how to install it](#install).
+
 <img src="images/en/highlight.gif" width="830" alt="Holding the shortcut and speaking; AWSDive works step by step, asks for confirmation and sends a Slack message">
 
 This is a personal project. It is not an official AWS product and has nothing to do with OpenAI.
@@ -33,7 +36,7 @@ You can mix Korean and English. Words that were misheard are corrected from the 
 </details>
 
 ## Install
-1. Download `AWSDive-x.y.z.zip` from [Releases](../../releases/latest) and unzip it.
+1. Download [AWSDive-0.6.0.zip](https://github.com/jesamkim/awsdive/releases/download/v0.6.0/AWSDive-0.6.0.zip) and unzip it. Other versions are under [Releases](../../releases).
 2. Move `AWSDive.app` to your **Applications** folder, then open it. Opened from the Downloads folder, it cannot register its macOS permissions properly.
 3. If macOS says that Apple could not verify the app, click **Done**. AWSDive is not notarized by Apple, so you have to allow it once.
 4. In **System Settings > Privacy & Security**, scroll down, click **Open Anyway** next to AWSDive, and open the app again.

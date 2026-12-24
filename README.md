@@ -6,6 +6,9 @@
 
 단축키를 누른 채 말하면 Claude가 알아듣고 답하거나 맥의 앱을 대신 조작합니다. 음성은 내 맥에서 처리하고, 대화 기록도 내 맥에만 저장합니다. 메뉴 막대에 상주하는 macOS 앱입니다.
 
+### [AWSDive 0.6.0 내려받기 (zip, 2.6MB)](https://github.com/jesamkim/awsdive/releases/download/v0.6.0/AWSDive-0.6.0.zip)
+Apple Silicon 맥, macOS 26 이상. 내려받은 뒤 [설치 방법](#설치)을 따라 주십시오.
+
 <img src="images/highlight.gif" width="830" alt="단축키를 누른 채 말하면 단계별로 작업하고, 확인을 받은 뒤 Slack 메시지를 보내는 모습">
 
 개인이 만든 도구입니다. AWS의 공식 제품이 아니며 OpenAI와도 관련이 없습니다.
@@ -33,7 +36,7 @@
 </details>
 
 ## 설치
-1. [Releases](../../releases/latest)에서 `AWSDive-x.y.z.zip`을 내려받아 압축을 풉니다.
+1. [AWSDive-0.6.0.zip](https://github.com/jesamkim/awsdive/releases/download/v0.6.0/AWSDive-0.6.0.zip)을 내려받아 압축을 풉니다. 다른 버전은 [Releases](../../releases)에 있습니다.
 2. `AWSDive.app`을 **응용 프로그램** 폴더로 옮긴 뒤 엽니다. 다운로드 폴더에서 바로 열면 macOS 권한이 제대로 등록되지 않습니다.
 3. "Apple은 … 악성 코드가 없음을 확인할 수 없습니다"라는 창이 나오면 **완료**를 누릅니다. 이 앱은 Apple 공증을 받지 않아서 처음 한 번은 직접 허용해야 합니다.
 4. **시스템 설정 > 개인정보 보호 및 보안**의 아래쪽에서 AWSDive 옆의 **그래도 열기**를 누르고 앱을 다시 엽니다.
