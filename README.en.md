@@ -2,11 +2,13 @@
 
 [한국어](README.md)
 
-Hold a shortcut and speak. Claude on Amazon Bedrock, in your own AWS account, answers or operates the apps on your Mac for you. AWSDive is a macOS app that lives in the menu bar.
+**Like Skydive in ChatGPT, AWSDive lets you operate your Mac by talking to it. The model behind it is Claude on Amazon Bedrock, in your own AWS account.**
+
+Hold a shortcut and speak. Claude answers or operates the apps on your Mac for you. Your voice is processed on your Mac, and your conversation history is stored only there. AWSDive is a macOS app that lives in the menu bar.
 
 <img src="images/en/answer.png" width="592" alt="The answer panel with a summary of a mail and what to mention in the reply">
 
-This is a personal project, not an official AWS product.
+This is a personal project. It is not an official AWS product and has nothing to do with OpenAI.
 
 ## What it does
 - **Operates apps**: presses buttons, fills in fields and opens menus. It works in the background, so your pointer and the window in front stay where they are.
