@@ -6,7 +6,7 @@
 
 Hold a shortcut and speak. Claude answers or operates the apps on your Mac for you. Your voice is processed on your Mac, and your conversation history is stored only there. AWSDive is a macOS app that lives in the menu bar.
 
-### [Download AWSDive 0.7.0 (zip, 2.8 MB)](https://github.com/jesamkim/awsdive/releases/download/v0.7.0/AWSDive-0.7.0.zip)
+### [Download AWSDive 0.7.1 (zip, 2.2 MB)](https://github.com/jesamkim/awsdive/releases/download/v0.7.1/AWSDive-0.7.1.zip)
 For Macs with Apple silicon and macOS 26 or later. Then follow [how to install it](#install).
 
 <img src="images/en/highlight.gif" width="830" alt="Holding the shortcut and speaking; AWSDive works step by step, asks for confirmation and sends a Slack message">
@@ -15,7 +15,30 @@ For Macs with Apple silicon and macOS 26 or later. Then follow [how to install i
 
 <a href="https://github.com/jesamkim/awsdive/raw/main/videos/awsdive-en.mp4"><img src="images/en/video.jpg" width="640" alt="Download the AWSDive video"></a>
 
-### New in 0.7.0: PowerPoint slides by voice
+This is a personal project. It is not an official AWS product and has nothing to do with OpenAI.
+
+## What it does
+- **Operates apps**: presses buttons, fills in fields and opens menus. It works in the background, so your pointer and the window in front stay where they are.
+- **Answers questions** about what is on your screen. When you only ask, nothing is clicked.
+- **Remembers the conversation**: "No, not that one, the second one."
+- **Carries out long tasks**: work with many steps is done from start to finish. AWSDive shows how far it is, takes in what you add along the way, and tells you at the end what it did and what it could not do. After 30 minutes, or when the screen is locked, it sums up what is done and asks whether to go on.
+  - Reads mail or a list to the end and writes what matters into a document.
+  - Enters one record after another into a form.
+  - Writes a document, reads it again and improves it.
+  - Builds a new deck in PowerPoint and saves it in `~/AWSDive`. Decks you already have are left alone.
+- **Sorts files**: finds, opens and moves files. It never deletes or overwrites them.
+- **Hands over bigger jobs**: reading material and writing documents goes to Claude Code on your Mac, and you are told when it is done. Everything else works without Claude Code.
+
+You can mix Korean and English. Words that were misheard are corrected from the screen and the context.
+
+<img src="images/en/answer.png" width="592" alt="The answer panel with a summary of a mail and what to mention in the reply">
+
+## New in 0.7.1
+- **Long tasks are faster.** AWSDive no longer waits until Claude has written down every step. It starts with the first ones at once. In our test, reading 24 long mails and entering the requests into a form took about 80 seconds instead of two minutes.
+- **You can add something along the way.** It does not read again what it has read, and does not enter anything twice.
+- **You see how far it is**, for example "mails 9 to 16 of 24".
+
+## A long task, for example: a Christmas card in PowerPoint
 <img src="images/slides.gif" width="720" alt="AWSDive draws a snowy village and a tree in PowerPoint, one after the other, and then shows the finished card">
 
 Say "Make a Christmas card with a snowy night, and start the slide show when it is done." AWSDive plans the slides, draws them in PowerPoint one shape at a time, looks at the result, corrects it and adds the animation. Say something in between, such as "Let it snow harder," and it takes that in and goes on from where it was.
@@ -23,20 +46,6 @@ Say "Make a Christmas card with a snowy night, and start the slide show when it 
 **Watch it make a Christmas card (2 minutes, in Korean, with sound)**: click the picture to download the video (mp4, 21 MB). It shows about 6 minutes of work, sped up.
 
 <a href="https://github.com/jesamkim/awsdive/raw/main/videos/awsdive-christmas-ko.mp4"><img src="images/christmas.jpg" width="640" alt="Download the video of the Christmas card"></a>
-
-This is a personal project. It is not an official AWS product and has nothing to do with OpenAI.
-
-## What it does
-- **Operates apps**: presses buttons, fills in fields and opens menus. It works in the background, so your pointer and the window in front stay where they are.
-- **Answers questions** about what is on your screen. When you only ask, nothing is clicked.
-- **Remembers the conversation**: "No, not that one, the second one."
-- **Sorts files**: finds, opens and moves files. It never deletes or overwrites them.
-- **Makes slides**: builds a new deck in PowerPoint and saves it in `~/AWSDive`. Decks you already have are left alone.
-- **Hands over bigger jobs**: reading material and writing documents goes to Claude Code on your Mac, and you are told when it is done. Everything else works without Claude Code.
-
-You can mix Korean and English. Words that were misheard are corrected from the screen and the context.
-
-<img src="images/en/answer.png" width="592" alt="The answer panel with a summary of a mail and what to mention in the reply">
 
 ## Requirements
 - A Mac with Apple silicon and macOS 26 or later
@@ -51,7 +60,7 @@ You can mix Korean and English. Words that were misheard are corrected from the 
 </details>
 
 ## Install
-1. Download [AWSDive-0.7.0.zip](https://github.com/jesamkim/awsdive/releases/download/v0.7.0/AWSDive-0.7.0.zip) and unzip it. Other versions are under [Releases](https://github.com/jesamkim/awsdive/releases).
+1. Download [AWSDive-0.7.1.zip](https://github.com/jesamkim/awsdive/releases/download/v0.7.1/AWSDive-0.7.1.zip) and unzip it. Other versions are under [Releases](https://github.com/jesamkim/awsdive/releases).
 2. Move `AWSDive.app` to your **Applications** folder, then open it. Opened from the Downloads folder, it cannot register its macOS permissions properly.
 3. If macOS says that Apple could not verify the app, click **Done**. AWSDive is not notarized by Apple, so you have to allow it once.
 4. In **System Settings > Privacy & Security**, scroll down, click **Open Anyway** next to AWSDive, and open the app again.
@@ -82,14 +91,15 @@ Some things to say:
 - "Sum up this mail in three lines."
 - "Open Outlook and check whether my automatic reply is on."
 - "Move only the PDFs from Downloads to Documents."
-- "Make three PowerPoint slides for our year-end party."
+- "Read all the mail I got this week and put only what people asked me for into a note."
+- "Make three PowerPoint slides for our New Year party."
 - "Write to the team channel in Slack that I'll be 10 minutes late. Don't send it."
 
 ![The panel listens, works step by step, and shows a confirmation card before it sends a message](images/en/steps.png)
 
-Before anything that is hard to undo, such as sending, deleting, paying or submitting, a confirmation card appears. It goes ahead only when you click the button yourself. Saying yes does not approve it.
+Before anything that is hard to undo, such as sending, deleting, paying, submitting or posting a comment, a confirmation card appears. It goes ahead only when you click the button yourself. Saying yes does not approve it.
 
-In **YOLO Mode** the cards approve themselves. "On" opens links, clicks and moves files without asking, but still asks before sending, deleting, paying and submitting. "Also Sending and Deleting" never asks, so use it with care.
+In **YOLO Mode** the cards approve themselves. "On" opens links, clicks and moves files without asking, but still asks before sending, deleting, paying, submitting and posting a comment. "Also Sending and Deleting" never asks, so use it with care.
 
 ## Settings
 <img src="images/en/settings-general.png" width="692" alt="General settings with language, talk shortcut and YOLO Mode">
