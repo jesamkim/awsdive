@@ -6,7 +6,7 @@
 
 단축키를 누른 채 말하면 Claude가 알아듣고 답하거나 맥의 앱을 대신 조작합니다. 음성은 내 맥에서 처리하고, 대화 기록도 내 맥에만 저장합니다. 메뉴 막대에 상주하는 macOS 앱입니다.
 
-### [AWSDive 0.7.2 내려받기 (zip 2.4MB, 압축을 풀면 5.2MB)](https://github.com/jesamkim/awsdive/releases/download/v0.7.2/AWSDive-0.7.2.zip)
+### [AWSDive 0.7.3 내려받기 (zip 2.4MB, 압축을 풀면 5.2MB)](https://github.com/jesamkim/awsdive/releases/download/v0.7.3/AWSDive-0.7.3.zip)
 Apple Silicon 맥, macOS 26 이상. 내려받은 뒤 [설치 방법](#설치)을 따라 주십시오.
 
 <img src="images/highlight.gif" width="830" alt="단축키를 누른 채 말하면 단계별로 작업하고, 확인을 받은 뒤 Slack 메시지를 보내는 모습">
@@ -34,7 +34,11 @@ Apple Silicon 맥, macOS 26 이상. 내려받은 뒤 [설치 방법](#설치)을
 
 <img src="images/answer.png" width="592" alt="메일을 요약하고 답장할 때 챙길 점을 알려 주는 답변 패널">
 
-## 0.7.2에서 달라진 점
+## 최근 달라진 점
+**0.7.3**
+- **제어 금지 앱**: 설정의 "읽는 범위"를 "제어 금지 앱"으로 바꿨습니다. 여기에 추가한 앱은 YOLO 모드에서도 읽거나 조작하지 않습니다.
+
+**0.7.2**
 - **터미널과 코딩 앱을 조작합니다.** YOLO 모드에서 "보내기 / 삭제 / 터미널"을 고르면 "iTerm에서 테스트 돌리고 결과 알려 줘"처럼 말할 수 있습니다. 명령이 끝날 때까지 기다렸다가 결과를 읽습니다. [자세히](#yolo-모드와-터미널)
 - **코드만 복사할 수 있습니다.** 답변에 코드나 명령어가 있으면 그 옆의 버튼이나 "코드 복사"로 설명을 빼고 복사합니다.
 
@@ -60,7 +64,7 @@ Apple Silicon 맥, macOS 26 이상. 내려받은 뒤 [설치 방법](#설치)을
 </details>
 
 ## 설치
-1. [AWSDive-0.7.2.zip](https://github.com/jesamkim/awsdive/releases/download/v0.7.2/AWSDive-0.7.2.zip)을 내려받아 압축을 풉니다. 다른 버전은 [Releases](https://github.com/jesamkim/awsdive/releases)에 있습니다.
+1. [AWSDive-0.7.3.zip](https://github.com/jesamkim/awsdive/releases/download/v0.7.3/AWSDive-0.7.3.zip)을 내려받아 압축을 풉니다. 다른 버전은 [Releases](https://github.com/jesamkim/awsdive/releases)에 있습니다.
 2. `AWSDive.app`을 **응용 프로그램** 폴더로 옮긴 뒤 엽니다. 다운로드 폴더에서 바로 열면 macOS 권한이 제대로 등록되지 않습니다.
 3. "Apple은 … 악성 코드가 없음을 확인할 수 없습니다"라는 창이 나오면 **완료**를 누릅니다. 이 앱은 Apple 공증을 받지 않아서 처음 한 번은 직접 허용해야 합니다.
 4. **시스템 설정 > 개인정보 보호 및 보안**의 아래쪽에서 AWSDive 옆의 **그래도 열기**를 누르고 앱을 다시 엽니다.
@@ -143,7 +147,7 @@ Amazon Bedrock 콘솔의 "API keys"에서 키를 만들어 설정의 모델에 �
 
 ## 무엇이 어디로 가는지
 - **음성**은 이 맥에서 글자로 바뀌고 밖으로 나가지 않습니다. 파일로도 남기지 않습니다.
-- **글자와 화면 내용**은 고르신 AWS 계정의 Amazon Bedrock으로만 갑니다. 앱을 만든 사람에게는 아무것도 보내지 않습니다. 앞에 있는 창이나 말씀하신 창만 읽고, 설정에서 창 이미지를 끄거나 읽지 않을 앱을 정할 수 있습니다.
+- **글자와 화면 내용**은 고르신 AWS 계정의 Amazon Bedrock으로만 갑니다. 앱을 만든 사람에게는 아무것도 보내지 않습니다. 앞에 있는 창이나 말씀하신 창만 읽습니다. 설정에서 창 이미지를 끌 수 있고, "제어 금지 앱"에 추가한 앱은 읽지도 조작하지도 않습니다.
 - **30일 보관**: Opus 5.6과 Fable에 보낸 내용은 AWS가 최대 30일 보관합니다. Opus 5.5, Sonnet, Haiku는 대상이 아닙니다.
 - **기록**은 이 맥에 7일 동안 남고, 설정에서 끄거나 지울 수 있습니다.
 - 암호 관리자와 앱의 암호 칸은 조작하지 않습니다. 터미널과 코딩 앱은 YOLO 모드에서 "보내기 / 삭제 / 터미널"을 골랐을 때만 조작합니다.
