@@ -64,10 +64,14 @@ Say "Make a Christmas card with a snowy night, and start the slide show when it 
 </details>
 
 ## Install
+AWSDive is not notarized by Apple, so a Mac that has not seen it before does not open it right away. Allow it once, as follows.
+
 1. Download [AWSDive-0.7.3.zip](https://github.com/jesamkim/awsdive/releases/download/v0.7.3/AWSDive-0.7.3.zip) and unzip it. Other versions are under [Releases](https://github.com/jesamkim/awsdive/releases).
-2. Move `AWSDive.app` to your **Applications** folder, then open it. Opened from the Downloads folder, it cannot register its macOS permissions properly.
-3. If macOS says that Apple could not verify the app, click **Done**. AWSDive is not notarized by Apple, so you have to allow it once.
-4. In **System Settings > Privacy & Security**, scroll down, click **Open Anyway** next to AWSDive, and open the app again.
+2. Move `AWSDive.app` to your **Applications** folder, then double-click it. Opened from the Downloads folder, it cannot register its macOS permissions properly.
+3. If macOS says that Apple could not verify the app, click **Done**. **Move to Trash** deletes the app.
+4. Open **System Settings > Privacy & Security**, scroll down to **Security** and click **Open Anyway** next to AWSDive. The button is there for about an hour after step 3.
+5. If macOS asks once more, click **Open Anyway**, then enter the password you log in to your Mac with, or use Touch ID.
+6. When the AWSDive icon is in the menu bar and the setup window opens, you are done. From now on the app opens right away.
 
 On a Mac that your company manages, "Open Anyway" may not be available. Follow your company's IT policy in that case.
 
@@ -81,6 +85,17 @@ An icon appears in the menu bar, and five steps lead you through the setup.
 3. **macOS permissions**: turn on Accessibility, Screen & System Audio Recording, and Microphone. The last two can wait. The first time you ask for slides, macOS asks once whether AWSDive may control PowerPoint.
 4. **Speech files**: Apple's files that turn Korean and English into text on your Mac.
 5. **Start**: hold the shortcut and say "What is on this screen?"
+
+### What macOS asks
+macOS asks a few things while you get started. It checks the Mac password you enter there itself; AWSDive never receives it.
+
+| Window | What to do |
+|---|---|
+| Accessibility | Click **Allow** in the setup window, and System Settings opens. Turn on AWSDive in the list, and enter your Mac password if asked |
+| Screen & System Audio Recording | Turn it on in the same way, then click **Reopen AWSDive** in the setup window. If macOS asks once more when AWSDive looks at the screen, click **Allow** |
+| Microphone | Click **Allow** |
+| Using "AWSDive Bedrock API key" in your keychain | Enter the password you log in to your Mac with and click **Always Allow**. With **Allow**, macOS asks again next time. This can only appear when you connect with a Bedrock API key |
+| Controlling Microsoft PowerPoint | Click **Allow**. This appears only the first time you ask for slides |
 
 ## How to use it
 | Do this | What happens |
@@ -155,7 +170,7 @@ Make a key under "API keys" in the Amazon Bedrock console and paste it in Settin
 Decide for yourself whether you may send customer or company data, based on your company's rules.
 
 ## Updating and removing
-**Update**: quit AWSDive and replace `AWSDive.app` with the new one. Your settings and macOS permissions stay. If you had "Also Sending and Deleting" on in 0.7.1, AWSDive asks once before it first works in a terminal.
+**Update**: quit AWSDive and replace `AWSDive.app` with the new one. Your settings and macOS permissions stay. The first time you open a new version, you may have to repeat steps 3 to 5 of [Install](#install). If you had "Also Sending and Deleting" on in 0.7.1, AWSDive asks once before it first works in a terminal.
 
 **Remove**: turn off "Open at Login" in Settings, quit AWSDive, and delete:
 - `AWSDive.app` in the Applications folder
@@ -165,6 +180,8 @@ Decide for yourself whether you may send customer or company data, based on your
 ## Troubleshooting
 | Problem | Solution |
 |---|---|
+| The app closes or does not open | Follow steps 3 to 5 of [Install](#install) and click **Open Anyway**. If the button is not there, open the app once more and look again |
+| macOS keeps asking for the keychain password | Enter your Mac password and click **Always Allow**, not **Allow** |
 | The AWS login has expired | Run the command shown in the message in Terminal, for example `aws sso login --profile NAME` |
 | Opus 5.6 needs a data retention setting | Choose Opus 5.5 or Sonnet in Settings, or talk to the administrator of the account |
 | A permission is on but shown as off | Remove AWSDive from that list in System Settings and add it again |
