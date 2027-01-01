@@ -6,7 +6,7 @@
 
 단축키를 누른 채 말하면 Claude가 알아듣고 답하거나 맥의 앱을 대신 조작합니다. 음성은 내 맥에서 처리하고, 대화 기록도 내 맥에만 저장합니다. 메뉴 막대에 상주하는 macOS 앱입니다.
 
-### [AWSDive 0.8.0 내려받기 (zip 2.7MB, 압축을 풀면 5.8MB)](https://github.com/jesamkim/awsdive/releases/download/v0.8.0/AWSDive-0.8.0.zip)
+### [AWSDive 0.8.1 내려받기 (zip 2.7MB, 압축을 풀면 5.8MB)](https://github.com/jesamkim/awsdive/releases/download/v0.8.1/AWSDive-0.8.1.zip)
 Apple Silicon 맥, macOS 26 이상. 내려받은 뒤 [설치 방법](#설치)을 따라 주십시오.
 
 <img src="images/highlight.gif" width="830" alt="단축키를 누른 채 말하면 단계별로 작업하고, 확인을 받은 뒤 Slack 메시지를 보내는 모습">
@@ -35,6 +35,9 @@ Apple Silicon 맥, macOS 26 이상. 내려받은 뒤 [설치 방법](#설치)을
 <img src="images/answer.png" width="592" alt="메일을 요약하고 답장할 때 챙길 점을 알려 주는 답변 패널">
 
 ## 최근 달라진 점
+**0.8.1**
+- 앱 안의 업데이트를 확인하기 위해 버전만 올렸습니다. 기능은 0.8.0과 같습니다.
+
 **0.8.0**
 - **설정에서 업데이트**: 설정의 일반에서 "업데이트 확인"을 누르면 새 버전을 찾아 교체하고 다시 엽니다. 0.7.x에서는 이번 한 번만 직접 바꾸시면 됩니다. [자세히](#업데이트와-삭제)
 - **Claude API 키**: AWS 계정이 없어도 Anthropic의 Claude Console에서 만든 키로 쓸 수 있습니다. 기본값은 Amazon Bedrock입니다. [자세히](#claude-api-키로-연결하기)
@@ -75,7 +78,7 @@ Apple Silicon 맥, macOS 26 이상. 내려받은 뒤 [설치 방법](#설치)을
 ## 설치
 AWSDive는 Apple 공증을 받지 않은 앱이라서 새 맥에서는 처음에 바로 열리지 않습니다. 아래 순서대로 한 번만 허용해 주십시오.
 
-1. [AWSDive-0.8.0.zip](https://github.com/jesamkim/awsdive/releases/download/v0.8.0/AWSDive-0.8.0.zip)을 내려받아 압축을 풉니다. 다른 버전은 [Releases](https://github.com/jesamkim/awsdive/releases)에 있습니다.
+1. [AWSDive-0.8.1.zip](https://github.com/jesamkim/awsdive/releases/download/v0.8.1/AWSDive-0.8.1.zip)을 내려받아 압축을 풉니다. 다른 버전은 [Releases](https://github.com/jesamkim/awsdive/releases)에 있습니다.
 2. `AWSDive.app`을 **응용 프로그램** 폴더로 옮긴 뒤 두 번 클릭합니다. 다운로드 폴더에서 바로 열면 macOS 권한이 제대로 등록되지 않습니다.
 3. **'AWSDive'을(를) 열지 않음** 창이 나오면 **완료**를 누릅니다. 파란 버튼인 **휴지통으로 이동**을 누르면 앱이 지워지니 주의해 주십시오.
 
@@ -206,7 +209,7 @@ Amazon Bedrock 콘솔의 "API keys"에서 키를 만들어 설정의 모델에 �
 - 내려받은 파일의 서명이 지금 쓰는 앱과 다르거나 내용이 바뀌었으면 설치하지 않습니다. 새 버전이 1분 안에 열리지 않으면 이전 버전으로 되돌립니다.
 - AWSDive가 응용 프로그램 폴더에 있어야 합니다.
 
-**0.7.x에서 0.8.0으로**: 이번 한 번은 AWSDive를 종료하고 새 `AWSDive.app`으로 직접 바꿉니다. 설정과 macOS 권한은 그대로이며, 처음 열 때 [설치](#설치)의 3~5번을 다시 해야 할 수 있습니다.
+**0.7.x에서 0.8.0 이상으로**: 이번 한 번은 AWSDive를 종료하고 새 `AWSDive.app`으로 직접 바꿉니다. 설정과 macOS 권한은 그대로이며, 처음 열 때 [설치](#설치)의 3~5번을 다시 해야 할 수 있습니다.
 
 **삭제**: 설정의 "로그인할 때 열기"를 끄고 AWSDive를 종료한 뒤 다음을 지웁니다.
 - 응용 프로그램 폴더의 `AWSDive.app`

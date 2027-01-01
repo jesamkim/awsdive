@@ -6,7 +6,7 @@
 
 Hold a shortcut and speak. Claude answers or operates the apps on your Mac for you. Your voice is processed on your Mac, and your conversation history is stored only there. AWSDive is a macOS app that lives in the menu bar.
 
-### [Download AWSDive 0.8.0 (zip 2.7 MB, 5.8 MB unpacked)](https://github.com/jesamkim/awsdive/releases/download/v0.8.0/AWSDive-0.8.0.zip)
+### [Download AWSDive 0.8.1 (zip 2.7 MB, 5.8 MB unpacked)](https://github.com/jesamkim/awsdive/releases/download/v0.8.1/AWSDive-0.8.1.zip)
 For Macs with Apple silicon and macOS 26 or later. Then follow [how to install it](#install).
 
 <img src="images/en/highlight.gif" width="830" alt="Holding the shortcut and speaking; AWSDive works step by step, asks for confirmation and sends a Slack message">
@@ -35,6 +35,9 @@ You can mix Korean and English. Words that were misheard are corrected from the 
 <img src="images/en/answer.png" width="592" alt="The answer panel with a summary of a mail and what to mention in the reply">
 
 ## What's new
+**0.8.1**
+- Only the version number is new, to try out updating from inside the app. It works just like 0.8.0.
+
 **0.8.0**
 - **Update from Settings**: click "Check for Updates" under General, and AWSDive finds the new version, replaces itself and opens again. From 0.7.x you replace the app by hand this once. [More](#updating-and-removing)
 - **Claude API key**: without an AWS account, use a key from Anthropic's Claude Console. Amazon Bedrock stays the default. [More](#connecting-with-a-claude-api-key)
@@ -75,7 +78,7 @@ Say "Make a Christmas card with a snowy night, and start the slide show when it 
 ## Install
 AWSDive is not notarized by Apple, so a Mac that has not seen it before does not open it right away. Allow it once, as follows. The pictures were taken on a Mac in Korean; the buttons are in the same places in English.
 
-1. Download [AWSDive-0.8.0.zip](https://github.com/jesamkim/awsdive/releases/download/v0.8.0/AWSDive-0.8.0.zip) and unzip it. Other versions are under [Releases](https://github.com/jesamkim/awsdive/releases).
+1. Download [AWSDive-0.8.1.zip](https://github.com/jesamkim/awsdive/releases/download/v0.8.1/AWSDive-0.8.1.zip) and unzip it. Other versions are under [Releases](https://github.com/jesamkim/awsdive/releases).
 2. Move `AWSDive.app` to your **Applications** folder, then double-click it. Opened from the Downloads folder, it cannot register its macOS permissions properly.
 3. When the window **"AWSDive" Not Opened** appears, click **Done**. Be careful with the blue button: **Move to Trash** deletes the app.
 
@@ -206,7 +209,7 @@ Decide for yourself whether you may send customer or company data, based on your
 - A download whose signature differs from the app you have, or that was changed, is not installed. If the new version does not open within a minute, the old one comes back.
 - AWSDive has to be in the Applications folder.
 
-**From 0.7.x to 0.8.0**: this once, quit AWSDive and replace `AWSDive.app` by hand. Your settings and macOS permissions stay. You may have to repeat steps 3 to 5 of [Install](#install) when you first open it.
+**From 0.7.x to 0.8.0 or later**: this once, quit AWSDive and replace `AWSDive.app` by hand. Your settings and macOS permissions stay. You may have to repeat steps 3 to 5 of [Install](#install) when you first open it.
 
 **Remove**: turn off "Open at Login" in Settings, quit AWSDive, and delete:
 - `AWSDive.app` in the Applications folder
