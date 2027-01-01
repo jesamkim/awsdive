@@ -6,7 +6,7 @@
 
 Hold a shortcut and speak. Claude answers or operates the apps on your Mac for you. Your voice is processed on your Mac, and your conversation history is stored only there. AWSDive is a macOS app that lives in the menu bar.
 
-### [Download AWSDive 0.7.1 (zip, 2.2 MB)](https://github.com/jesamkim/awsdive/releases/download/v0.7.1/AWSDive-0.7.1.zip)
+### [Download AWSDive 0.7.2 (zip, 2.2 MB)](https://github.com/jesamkim/awsdive/releases/download/v0.7.2/AWSDive-0.7.2.zip)
 For Macs with Apple silicon and macOS 26 or later. Then follow [how to install it](#install).
 
 <img src="images/en/highlight.gif" width="830" alt="Holding the shortcut and speaking; AWSDive works step by step, asks for confirmation and sends a Slack message">
@@ -27,16 +27,16 @@ This is a personal project. It is not an official AWS product and has nothing to
   - Writes a document, reads it again and improves it.
   - Builds a new deck in PowerPoint and saves it in `~/AWSDive`. Decks you already have are left alone.
 - **Sorts files**: finds, opens and moves files. It never deletes or overwrites them.
+- **Terminals and coding apps**: only at the last step of YOLO Mode, AWSDive types commands in iTerm, Terminal, Orca, VS Code and others, and tells you the result. By default it leaves them alone.
 - **Hands over bigger jobs**: reading material and writing documents goes to Claude Code on your Mac, and you are told when it is done. Everything else works without Claude Code.
 
 You can mix Korean and English. Words that were misheard are corrected from the screen and the context.
 
 <img src="images/en/answer.png" width="592" alt="The answer panel with a summary of a mail and what to mention in the reply">
 
-## New in 0.7.1
-- **Long tasks are faster.** AWSDive no longer waits until Claude has written down every step. It starts with the first ones at once. In our test, reading 24 long mails and entering the requests into a form took about 80 seconds instead of two minutes.
-- **You can add something along the way.** It does not read again what it has read, and does not enter anything twice.
-- **You see how far it is**, for example "mails 9 to 16 of 24".
+## New in 0.7.2
+- **Works in terminals and coding apps.** Choose "Send / Delete / Terminal" in YOLO Mode, then say something like "Run the tests in iTerm and tell me the result." AWSDive waits until the command is done and reads the output. [More](#yolo-mode-and-terminals)
+- **Copies just the code.** When an answer holds code or a command, the button beside it or "Copy Code" copies it without the explanation.
 
 ## A long task, for example: a Christmas card in PowerPoint
 <img src="images/slides.gif" width="720" alt="AWSDive draws a snowy village and a tree in PowerPoint, one after the other, and then shows the finished card">
@@ -60,7 +60,7 @@ Say "Make a Christmas card with a snowy night, and start the slide show when it 
 </details>
 
 ## Install
-1. Download [AWSDive-0.7.1.zip](https://github.com/jesamkim/awsdive/releases/download/v0.7.1/AWSDive-0.7.1.zip) and unzip it. Other versions are under [Releases](https://github.com/jesamkim/awsdive/releases).
+1. Download [AWSDive-0.7.2.zip](https://github.com/jesamkim/awsdive/releases/download/v0.7.2/AWSDive-0.7.2.zip) and unzip it. Other versions are under [Releases](https://github.com/jesamkim/awsdive/releases).
 2. Move `AWSDive.app` to your **Applications** folder, then open it. Opened from the Downloads folder, it cannot register its macOS permissions properly.
 3. If macOS says that Apple could not verify the app, click **Done**. AWSDive is not notarized by Apple, so you have to allow it once.
 4. In **System Settings > Privacy & Security**, scroll down, click **Open Anyway** next to AWSDive, and open the app again.
@@ -99,7 +99,23 @@ Some things to say:
 
 Before anything that is hard to undo, such as sending, deleting, paying, submitting or posting a comment, a confirmation card appears. It goes ahead only when you click the button yourself. Saying yes does not approve it.
 
-In **YOLO Mode** the cards approve themselves. "On" opens links, clicks and moves files without asking, but still asks before sending, deleting, paying, submitting and posting a comment. "Also Sending and Deleting" never asks, so use it with care.
+### YOLO Mode and terminals
+In **YOLO Mode** the cards approve themselves. Choose it in the General settings or in the menu.
+
+| Step | Done without asking |
+|---|---|
+| Off (default) | Nothing |
+| On | Opens links, clicks, moves files and so on. Still asks before sending, deleting, paying, submitting and posting a comment |
+| Send / Delete / Terminal | Everything, including sending, deleting, paying, submitting, posting a comment and terminal commands |
+
+![A card before a command that is hard to undo, and an answer with a button that copies just the command](images/en/terminal.png)
+
+Even at the last step a card appears for:
+- **Commands that are hard to undo**, such as deleting a whole folder, `sudo`, erasing a disk, a forced push or deleting cloud resources
+- **Passwords and codes**: when a terminal asks for one, the card shows it covered, and it is entered only when you click the button yourself.
+- **Quitting a terminal or coding app**
+
+**Use it with care.** A terminal can do everything that you can do on this Mac. AWSDive asks before commands that look dangerous, but it cannot recognise all of them, and text on the screen may mislead the model. The terminals in Orca and VS Code cannot be read as text, so a question for a password there may be missed. A password that it enters also goes to the model on Bedrock in your AWS account, so type any password that is not just for an exercise into the terminal yourself.
 
 ## Settings
 <img src="images/en/settings-general.png" width="692" alt="General settings with language, talk shortcut and YOLO Mode">
@@ -130,12 +146,12 @@ Make a key under "API keys" in the Amazon Bedrock console and paste it in Settin
 - **Text and screen contents** go only to Amazon Bedrock in the AWS account you chose. Nothing is sent to the maker of the app. AWSDive reads only the window in front or the one you name. In Settings you can turn off window images and exclude apps.
 - **30-day retention**: AWS keeps what is sent to Opus 5.6 and Fable for up to 30 days. This does not apply to Opus 5.5, Sonnet and Haiku.
 - **History** stays on your Mac for 7 days. You can turn it off or delete it in Settings.
-- Password managers, terminals and coding agents are never operated.
+- Password managers and the password fields of apps are never operated. Terminals and coding apps are operated only when you choose "Send / Delete / Terminal" in YOLO Mode.
 
 Decide for yourself whether you may send customer or company data, based on your company's rules.
 
 ## Updating and removing
-**Update**: quit AWSDive and replace `AWSDive.app` with the new one. Your settings and macOS permissions stay.
+**Update**: quit AWSDive and replace `AWSDive.app` with the new one. Your settings and macOS permissions stay. If you had "Also Sending and Deleting" on in 0.7.1, AWSDive asks once before it first works in a terminal.
 
 **Remove**: turn off "Open at Login" in Settings, quit AWSDive, and delete:
 - `AWSDive.app` in the Applications folder
