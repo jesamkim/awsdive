@@ -67,13 +67,19 @@ Say "Make a Christmas card with a snowy night, and start the slide show when it 
 </details>
 
 ## Install
-AWSDive is not notarized by Apple, so a Mac that has not seen it before does not open it right away. Allow it once, as follows.
+AWSDive is not notarized by Apple, so a Mac that has not seen it before does not open it right away. Allow it once, as follows. The pictures were taken on a Mac in Korean; the buttons are in the same places in English.
 
 1. Download [AWSDive-0.7.4.zip](https://github.com/jesamkim/awsdive/releases/download/v0.7.4/AWSDive-0.7.4.zip) and unzip it. Other versions are under [Releases](https://github.com/jesamkim/awsdive/releases).
 2. Move `AWSDive.app` to your **Applications** folder, then double-click it. Opened from the Downloads folder, it cannot register its macOS permissions properly.
-3. If macOS says that Apple could not verify the app, click **Done**. **Move to Trash** deletes the app.
-4. Open **System Settings > Privacy & Security**, scroll down to **Security** and click **Open Anyway** next to AWSDive. The button is there for about an hour after step 3.
-5. If macOS asks once more, click **Open Anyway**, then enter the password you log in to your Mac with, or use Touch ID.
+3. When the window **"AWSDive" Not Opened** appears, click **Done**. Be careful with the blue button: **Move to Trash** deletes the app.
+
+   <img src="images/setup-blocked.png" width="280" alt="The window that says AWSDive was not opened, on a Mac in Korean. Click the lower button, Done">
+4. Open **System Settings > Privacy & Security**, scroll down to **Security** and click **Open Anyway**. The button is there for about an hour after step 3.
+
+   <img src="images/setup-open-anyway.png" width="660" alt="Privacy & Security in System Settings. Click Open Anyway, to the right of the line that says AWSDive was blocked">
+5. When the window **Open "AWSDive"?** appears, click **Open Anyway** in the middle, then enter the password you log in to your Mac with, or use Touch ID.
+
+   <img src="images/setup-confirm.png" width="280" alt="The window that asks whether to open AWSDive. Click the middle button, Open Anyway">
 6. When the AWSDive icon is in the menu bar and the setup window opens, you are done. From now on the app opens right away.
 
 On a Mac that your company manages, "Open Anyway" may not be available. Follow your company's IT policy in that case.
@@ -99,6 +105,10 @@ macOS asks a few things while you get started. It checks the Mac password you en
 | Microphone | Click **Allow** |
 | Using "AWSDive Bedrock API key" in your keychain | Enter the password you log in to your Mac with and click **Always Allow**. With **Allow**, macOS asks again next time. This can only appear when you connect with a Bedrock API key |
 | Controlling Microsoft PowerPoint | Click **Allow**. This appears only the first time you ask for slides |
+
+This is the keychain window. Enter the password and click **Always Allow** on the left.
+
+<img src="images/setup-keychain.png" width="440" alt="The keychain window that asks about AWSDive Bedrock API key. Enter the password and click Always Allow, the button on the left">
 
 ## How to use it
 | Do this | What happens |
