@@ -6,7 +6,7 @@
 
 Hold a shortcut and speak. Claude answers or operates the apps on your Mac for you. Your voice is processed on your Mac, and your conversation history is stored only there. AWSDive is a macOS app that lives in the menu bar.
 
-### [Download AWSDive 0.8.1 (zip 2.7 MB, 5.8 MB unpacked)](https://github.com/jesamkim/awsdive/releases/download/v0.8.1/AWSDive-0.8.1.zip)
+### [Download AWSDive 0.8.2 (zip 2.8 MB, 6.1 MB unpacked)](https://github.com/jesamkim/awsdive/releases/download/v0.8.2/AWSDive-0.8.2.zip)
 For Macs with Apple silicon and macOS 26 or later. Then follow [how to install it](#install).
 
 <img src="images/en/highlight.gif" width="830" alt="Holding the shortcut and speaking; AWSDive works step by step, asks for confirmation and sends a Slack message">
@@ -20,6 +20,7 @@ This is a personal project. It is not an official AWS product and has nothing to
 ## What it does
 - **Operates apps**: presses buttons, fills in fields and opens menus. It works in the background, so your pointer and the window in front stay where they are.
 - **Answers questions** about what is on your screen. When you only ask, nothing is clicked.
+- **Takes pictures and text files**: paste a screenshot or drop a file, then ask about it or say what to do with it. [More](#attaching-pictures-and-files)
 - **Remembers the conversation**: "No, not that one, the second one."
 - **Carries out long tasks**: work with many steps is done from start to finish. AWSDive shows how far it is, takes in what you add along the way, and tells you at the end what it did and what it could not do. After 30 minutes, or when the screen is locked, it sums up what is done and asks whether to go on.
   - Reads mail or a list to the end and writes what matters into a document.
@@ -35,8 +36,9 @@ You can mix Korean and English. Words that were misheard are corrected from the 
 <img src="images/en/answer.png" width="592" alt="The answer panel with a summary of a mail and what to mention in the reply">
 
 ## What's new
-**0.8.1**
-- Only the version number is new, to try out updating from inside the app. It works just like 0.8.0.
+**0.8.2**
+- **Attach pictures and text files**: paste a screenshot or drop a file on the panel, then speak or type your question. [More](#attaching-pictures-and-files)
+- **Waits for an app it has just opened.** Apps whose window comes up late no longer have to be opened a second time. In a terminal, AWSDive waits until it is ready for a command.
 
 **0.8.0**
 - **Update from Settings**: click "Check for Updates" under General, and AWSDive finds the new version, replaces itself and opens again. From 0.7.x you replace the app by hand this once. [More](#updating-and-removing)
@@ -78,7 +80,7 @@ Say "Make a Christmas card with a snowy night, and start the slide show when it 
 ## Install
 AWSDive is not notarized by Apple, so a Mac that has not seen it before does not open it right away. Allow it once, as follows. The pictures were taken on a Mac in Korean; the buttons are in the same places in English.
 
-1. Download [AWSDive-0.8.1.zip](https://github.com/jesamkim/awsdive/releases/download/v0.8.1/AWSDive-0.8.1.zip) and unzip it. Other versions are under [Releases](https://github.com/jesamkim/awsdive/releases).
+1. Download [AWSDive-0.8.2.zip](https://github.com/jesamkim/awsdive/releases/download/v0.8.2/AWSDive-0.8.2.zip) and unzip it. Other versions are under [Releases](https://github.com/jesamkim/awsdive/releases).
 2. Move `AWSDive.app` to your **Applications** folder, then double-click it. Opened from the Downloads folder, it cannot register its macOS permissions properly.
 3. When the window **"AWSDive" Not Opened** appears, click **Done**. Be careful with the blue button: **Move to Trash** deletes the app.
 
@@ -125,6 +127,7 @@ This is the keychain window. Enter the password and click **Always Allow** on th
 |---|---|
 | Hold Control+Shift+Space, speak, let go | Sends your request |
 | Press the same shortcut briefly | Opens a text field |
+| Paste a screenshot or a file into the text field, or drop it on the panel | Sends it with your next request |
 | Click the menu bar icon | Opens and closes the panel. Right-click for the menu |
 | Press Esc twice | Stops at once |
 
@@ -136,10 +139,24 @@ Some things to say:
 - "Read all the mail I got this week and put only what people asked me for into a note."
 - "Make three PowerPoint slides for our New Year party."
 - "Write to the team channel in Slack that I'll be 10 minutes late. Don't send it."
+- (with a screenshot and a log file) "Find out from the log why this error comes up."
 
 ![The panel listens, works step by step, and shows a confirmation card before it sends a message](images/en/steps.png)
 
 Before anything that is hard to undo, such as sending, deleting, paying, submitting or posting a comment, a confirmation card appears. It goes ahead only when you click the button yourself. Saying yes does not approve it.
+
+### Attaching pictures and files
+<img src="images/en/attach.png" width="830" alt="The panel with a screenshot and a log file and a question about an error, and the answer to it">
+
+Press the shortcut briefly to open the panel. Paste a screenshot (Command+V), or drop pictures and text files on the panel. Files copied in Finder can be pasted, too. Then type, or leave the panel open, hold the shortcut and speak. They go along with your request.
+
+- **Pictures**: png, jpg, heic, webp, tiff and gif (the first frame only). If the longer side has more than 2000 pixels, the picture is made smaller. The place and time a photo was taken are left out.
+- **Text files**: txt, md, csv, json, html, logs, code and any other file that holds plain text, whatever its extension.
+- **Limits**: up to 10 at a time. Of a file with more than 100,000 characters only the beginning is sent, and it says so below the name. A file that would bring the total above 150,000 characters is not added, and AWSDive tells you.
+- **Not possible**: PDFs, documents such as Word, Excel and PowerPoint, folders, and pictures over 60 MB. Open a PDF or document on the screen and ask about it there.
+- **Keys and passwords**: text files with a private key or a key of Bedrock, Claude, AWS, OpenAI, GitHub, Google or Slack are not added. Other keys and passwords are not recognised, nor is anything in a picture, so check before you add a file.
+- With something attached, AWSDive does not read the window in front first. If it should look at that too, say "Look at this window as well."
+- After sending, you can go on asking in the same conversation. If you close the panel before sending, the attachments are gone.
 
 ### YOLO Mode and terminals
 In **YOLO Mode** the cards approve themselves. Choose it in the General settings or in the menu.
@@ -195,9 +212,10 @@ Make a key (`sk-ant-…`) on the [API keys page of the Claude Console](https://p
 ## What is sent where
 - **Your voice** is turned into text on your Mac and never leaves it. It is not saved to a file.
 - **Text and screen contents** go only to Amazon Bedrock in the AWS account you chose, or only to Anthropic if you connected with a Claude API key. Nothing is sent to the maker of the app. AWSDive reads only the window in front or the one you name. In Settings you can turn off window images, and AWSDive neither reads nor operates the apps you add to "Blocked Apps".
+- **Pictures and text files you attach** go to the same place only. Their names and folder paths go along, and they are sent again with each request of the same conversation.
 - **30-day retention**: on Bedrock, AWS keeps what is sent to Opus 5.6 and Fable for up to 30 days. This does not apply to Opus 5.5, Sonnet and Haiku. With the Claude API, Anthropic deletes what is sent to any model within 30 days on its standard terms, and may keep content flagged as violating its usage policy for longer. Anthropic staff may review content flagged by automated safety checks.
 - **Checking for updates** asks GitHub for the newest version and nothing else. Nothing about your use or your Mac is sent.
-- **History** stays on your Mac for 7 days. You can turn it off or delete it in Settings.
+- **History** stays on your Mac for 7 days. You can turn it off or delete it in Settings. Of attachments, only the names are kept.
 - Password managers and the password fields of apps are never operated. Terminals and coding apps are operated only when you choose "Send / Delete / Terminal" in YOLO Mode.
 
 Decide for yourself whether you may send customer or company data, based on your company's rules.
@@ -222,6 +240,7 @@ Decide for yourself whether you may send customer or company data, based on your
 | The app closes or does not open | Follow steps 3 to 5 of [Install](#install) and click **Open Anyway**. If the button is not there, open the app once more and look again |
 | macOS keeps asking for the keychain password for AWSDive | Enter your Mac password and click **Always Allow**, not **Allow** |
 | macOS did not let AWSDive replace itself | Turn on AWSDive in System Settings under Privacy & Security > App Management, then try again |
+| A file cannot be added | Only text files and pictures can be added. Open a PDF or Office document on the screen and ask about it there. For a folder, add the files in it |
 | The AWS login has expired | Run the command shown in the message in Terminal, for example `aws sso login --profile NAME` |
 | Opus 5.6 needs a data retention setting | Choose Opus 5.5 or Sonnet in Settings, or talk to the administrator of the account |
 | A permission is on but shown as off | Remove AWSDive from that list in System Settings and add it again |
