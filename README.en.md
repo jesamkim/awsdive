@@ -6,7 +6,7 @@
 
 Hold a shortcut and speak. Claude answers or operates the apps on your Mac for you. Your voice is processed on your Mac, and your conversation history is stored only there. AWSDive is a macOS app that lives in the menu bar.
 
-### [Download AWSDive 0.7.3 (zip 2.4 MB, 5.2 MB unpacked)](https://github.com/jesamkim/awsdive/releases/download/v0.7.3/AWSDive-0.7.3.zip)
+### [Download AWSDive 0.7.4 (zip 2.4 MB, 5.2 MB unpacked)](https://github.com/jesamkim/awsdive/releases/download/v0.7.4/AWSDive-0.7.4.zip)
 For Macs with Apple silicon and macOS 26 or later. Then follow [how to install it](#install).
 
 <img src="images/en/highlight.gif" width="830" alt="Holding the shortcut and speaking; AWSDive works step by step, asks for confirmation and sends a Slack message">
@@ -35,6 +35,9 @@ You can mix Korean and English. Words that were misheard are corrected from the 
 <img src="images/en/answer.png" width="592" alt="The answer panel with a summary of a mail and what to mention in the reply">
 
 ## What's new
+**0.7.4**
+- **Scrolling that lands where you meant**: say "Scroll down", and the page, dialog or side list moves by just that much. At the end, AWSDive tells you that there is nothing further down.
+
 **0.7.3**
 - **Blocked Apps**: "What AWSDive Reads" in Settings is now called "Blocked Apps". AWSDive neither reads nor operates the apps you add there, not even in YOLO Mode.
 
@@ -66,7 +69,7 @@ Say "Make a Christmas card with a snowy night, and start the slide show when it 
 ## Install
 AWSDive is not notarized by Apple, so a Mac that has not seen it before does not open it right away. Allow it once, as follows.
 
-1. Download [AWSDive-0.7.3.zip](https://github.com/jesamkim/awsdive/releases/download/v0.7.3/AWSDive-0.7.3.zip) and unzip it. Other versions are under [Releases](https://github.com/jesamkim/awsdive/releases).
+1. Download [AWSDive-0.7.4.zip](https://github.com/jesamkim/awsdive/releases/download/v0.7.4/AWSDive-0.7.4.zip) and unzip it. Other versions are under [Releases](https://github.com/jesamkim/awsdive/releases).
 2. Move `AWSDive.app` to your **Applications** folder, then double-click it. Opened from the Downloads folder, it cannot register its macOS permissions properly.
 3. If macOS says that Apple could not verify the app, click **Done**. **Move to Trash** deletes the app.
 4. Open **System Settings > Privacy & Security**, scroll down to **Security** and click **Open Anyway** next to AWSDive. The button is there for about an hour after step 3.

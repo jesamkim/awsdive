@@ -6,7 +6,7 @@
 
 단축키를 누른 채 말하면 Claude가 알아듣고 답하거나 맥의 앱을 대신 조작합니다. 음성은 내 맥에서 처리하고, 대화 기록도 내 맥에만 저장합니다. 메뉴 막대에 상주하는 macOS 앱입니다.
 
-### [AWSDive 0.7.3 내려받기 (zip 2.4MB, 압축을 풀면 5.2MB)](https://github.com/jesamkim/awsdive/releases/download/v0.7.3/AWSDive-0.7.3.zip)
+### [AWSDive 0.7.4 내려받기 (zip 2.4MB, 압축을 풀면 5.2MB)](https://github.com/jesamkim/awsdive/releases/download/v0.7.4/AWSDive-0.7.4.zip)
 Apple Silicon 맥, macOS 26 이상. 내려받은 뒤 [설치 방법](#설치)을 따라 주십시오.
 
 <img src="images/highlight.gif" width="830" alt="단축키를 누른 채 말하면 단계별로 작업하고, 확인을 받은 뒤 Slack 메시지를 보내는 모습">
@@ -35,6 +35,9 @@ Apple Silicon 맥, macOS 26 이상. 내려받은 뒤 [설치 방법](#설치)을
 <img src="images/answer.png" width="592" alt="메일을 요약하고 답장할 때 챙길 점을 알려 주는 답변 패널">
 
 ## 최근 달라진 점
+**0.7.4**
+- **정확한 스크롤**: "아래로 내려 줘"라고 하면 웹 페이지와 대화 상자, 옆 목록이 말한 만큼만 움직입니다. 끝에 닿으면 더 내려갈 곳이 없다고 알려 줍니다.
+
 **0.7.3**
 - **제어 금지 앱**: 설정의 "읽는 범위"를 "제어 금지 앱"으로 바꿨습니다. 여기에 추가한 앱은 YOLO 모드에서도 읽거나 조작하지 않습니다.
 
@@ -66,7 +69,7 @@ Apple Silicon 맥, macOS 26 이상. 내려받은 뒤 [설치 방법](#설치)을
 ## 설치
 AWSDive는 Apple 공증을 받지 않은 앱이라서 새 맥에서는 처음에 바로 열리지 않습니다. 아래 순서대로 한 번만 허용해 주십시오.
 
-1. [AWSDive-0.7.3.zip](https://github.com/jesamkim/awsdive/releases/download/v0.7.3/AWSDive-0.7.3.zip)을 내려받아 압축을 풉니다. 다른 버전은 [Releases](https://github.com/jesamkim/awsdive/releases)에 있습니다.
+1. [AWSDive-0.7.4.zip](https://github.com/jesamkim/awsdive/releases/download/v0.7.4/AWSDive-0.7.4.zip)을 내려받아 압축을 풉니다. 다른 버전은 [Releases](https://github.com/jesamkim/awsdive/releases)에 있습니다.
 2. `AWSDive.app`을 **응용 프로그램** 폴더로 옮긴 뒤 두 번 클릭합니다. 다운로드 폴더에서 바로 열면 macOS 권한이 제대로 등록되지 않습니다.
 3. "Apple은 … 악성 코드가 없음을 확인할 수 없습니다"라는 창이 나오면 **완료**를 누릅니다. **휴지통으로 이동**을 누르면 앱이 지워집니다.
 4. **시스템 설정 > 개인정보 보호 및 보안**을 열고, 맨 아래쪽 **보안** 항목에서 AWSDive 옆의 **그래도 열기**를 누릅니다. 이 버튼은 3번 창이 나온 뒤 약 1시간 동안만 보입니다.
