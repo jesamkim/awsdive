@@ -6,7 +6,7 @@
 
 단축키를 누른 채 말하면 Claude가 알아듣고 답하거나 맥의 앱을 대신 조작합니다. 음성은 내 맥에서 처리하고, 대화 기록도 내 맥에만 저장합니다. 메뉴 막대에 상주하는 macOS 앱입니다.
 
-### [AWSDive 0.7.2 내려받기 (zip, 2.2MB)](https://github.com/jesamkim/awsdive/releases/download/v0.7.2/AWSDive-0.7.2.zip)
+### [AWSDive 0.7.2 내려받기 (zip 2.4MB, 압축을 풀면 5.2MB)](https://github.com/jesamkim/awsdive/releases/download/v0.7.2/AWSDive-0.7.2.zip)
 Apple Silicon 맥, macOS 26 이상. 내려받은 뒤 [설치 방법](#설치)을 따라 주십시오.
 
 <img src="images/highlight.gif" width="830" alt="단축키를 누른 채 말하면 단계별로 작업하고, 확인을 받은 뒤 Slack 메시지를 보내는 모습">

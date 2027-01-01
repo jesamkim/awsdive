@@ -6,7 +6,7 @@
 
 Hold a shortcut and speak. Claude answers or operates the apps on your Mac for you. Your voice is processed on your Mac, and your conversation history is stored only there. AWSDive is a macOS app that lives in the menu bar.
 
-### [Download AWSDive 0.7.2 (zip, 2.2 MB)](https://github.com/jesamkim/awsdive/releases/download/v0.7.2/AWSDive-0.7.2.zip)
+### [Download AWSDive 0.7.2 (zip 2.4 MB, 5.2 MB unpacked)](https://github.com/jesamkim/awsdive/releases/download/v0.7.2/AWSDive-0.7.2.zip)
 For Macs with Apple silicon and macOS 26 or later. Then follow [how to install it](#install).
 
 <img src="images/en/highlight.gif" width="830" alt="Holding the shortcut and speaking; AWSDive works step by step, asks for confirmation and sends a Slack message">
