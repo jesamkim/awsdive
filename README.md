@@ -11,7 +11,7 @@ Apple Silicon 맥, macOS 26 이상. 내려받은 뒤 [설치 방법](#설치)을
 
 <img src="images/highlight.gif" width="830" alt="단축키를 누른 채 말하면 단계별로 작업하고, 확인을 받은 뒤 Slack 메시지를 보내는 모습">
 
-**소개 영상 (48초, 소리 있음)**: 그림을 누르면 영상 파일(mp4, 9MB)을 내려받습니다.
+**소개 영상 (1분 43초, 소리 있음)**: 그림을 누르면 영상 파일(mp4, 22MB)을 내려받습니다. 일정표와 참석자 명단을 주고 한 번 말하면 캘린더에 일정을 넣고, 식당을 예약하고, 게시판에 안내 글을 올립니다. 이어서 터미널에서 오류를 찾아 고칩니다. 자동 승인(YOLO 모드)으로 찍었고, 빨리 돌린 구간에는 실제로 걸린 시간을 표시했습니다.
 
 <a href="https://github.com/jesamkim/awsdive/raw/main/videos/awsdive-ko.mp4"><img src="images/video.jpg" width="640" alt="AWSDive 소개 영상 내려받기"></a>
 

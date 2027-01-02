@@ -11,7 +11,7 @@ For Macs with Apple silicon and macOS 26 or later. Then follow [how to install i
 
 <img src="images/en/highlight.gif" width="830" alt="Holding the shortcut and speaking; AWSDive works step by step, asks for confirmation and sends a Slack message">
 
-**Watch the video (48 seconds, with sound)**: click the picture to download it (mp4, 9 MB).
+**Watch the video (1 min 45 s, with sound)**: click the picture to download it (mp4, 22 MB). Given a schedule and a guest list and one spoken request, AWSDive fills the calendar, books the dinner and posts a note for the team. Then it finds and fixes an error in the terminal. The video was recorded with automatic approval (YOLO Mode), and where it runs faster it shows the time that really passed.
 
 <a href="https://github.com/jesamkim/awsdive/raw/main/videos/awsdive-en.mp4"><img src="images/en/video.jpg" width="640" alt="Download the AWSDive video"></a>
 
